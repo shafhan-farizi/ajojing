@@ -106,8 +106,7 @@ ajojing/
 ├── .gitignore                                      # Pengaturan file yang diabaikan Git
 ├── data/
 │   ├── raw/
-│   │   ├── SuperMarket_Analysis_simulated_dirty.csv  # Dataset mentah utama (tidak pernah diubah)
-│   │   └── SuperMarket Analysis.csv                  # Arsip data asli sebelum dikotorkan
+│   │   └── SuperMarket_Analysis_simulated_dirty.csv  # Dataset mentah utama (tidak pernah diubah)
 │   └── processed/
 │       └── supermarket_clean_m2.csv                  # Hasil pembersihan M2 (1.000 baris)
 ├── notebooks/
@@ -115,17 +114,21 @@ ajojing/
 │   ├── 02_cleaning.ipynb                           # Pembersihan data dan validasi (M2 / P05)
 │   ├── 03_univariate.ipynb                         # Analisis univariat (M3)
 │   ├── 04_multivariate.ipynb                       # Analisis bivariat dan multivariat (M3)
-│   ├── 05_advanced.ipynb                           # Analisis lanjutan dan deret waktu (M5)
+│   ├── 05_advanced.ipynb                           # Regresi, deret waktu 89 hari, clustering & PCA (M5)
 │   └── P02..P05_*.ipynb                            # Arsip praktikum dan workbook P02 sampai P05
-├── knime/                                          # Workflow KNIME tim .knwf (M4)
+├── knime/
+│   └── M4_Workflow_Ajojing.knwf                    # Workflow KNIME tim (M4, path relatif)
 └── reports/
     ├── M1_Ajojing_0110223019.pdf                   # Proposal proyek M1
     ├── M1_Bukti_Lisensi_Ajojing_0110223019.pdf     # Bukti sumber dan lisensi dataset
     ├── data_quality_report.docx                    # Laporan M2 (Word, dicek cek_m2.py)
     ├── data_quality_report.pdf                     # Laporan M2 (PDF)
+    ├── M4_Perbandingan_Python_KNIME_Ajojing.pdf    # Laporan perbandingan Python vs KNIME (M4)
+    ├── M4_python_reference_metrics.csv             # Metrik acuan Python untuk workflow KNIME
+    ├── M5_Laporan_Akhir_Ajojing.pdf                # Laporan Akhir EDA (M5, 12-20 halaman)
+    ├── M5_Slide_Presentasi_Ajojing.pdf             # Slide Presentasi Akhir (M5)
     ├── profil_kualitas_data.csv                    # Ringkasan temuan dari 01_quality.ipynb
-    └── figures/
-        └── M2_dampak_cleaning_rating_quantity.png  # Grafik perbandingan sebelum dan sesudah M2
+    └── figures/                                    # Seluruh grafik PNG M2, M3, M4, dan M5
 ```
 
 ---
@@ -151,13 +154,17 @@ Jika ingin menggunakan *salt* rahasia sendiri saat menjalankan `02_cleaning.ipyn
 $env:GARAM_TIM = "rahasia-tim-ajojing-2026"
 ```
 
-Jalankan notebook secara berurutan dengan **Kernel -> Restart & Run All**:
+Jalankan kelima notebook secara berurutan dengan **Kernel -> Restart & Run All**:
 1. `notebooks/01_quality.ipynb` untuk mengecek kualitas data mentah dan membuat `reports/profil_kualitas_data.csv`.
 2. `notebooks/02_cleaning.ipynb` untuk membersihkan data dan menghasilkan `data/processed/supermarket_clean_m2.csv` beserta grafik dampak pembersihan.
-3. Jalankan pemeriksa kelengkapan M2 dari folder utama repositori:
+3. `notebooks/03_univariate.ipynb` untuk analisis univariat numerik, pemeriksaan outlier, dan sebaran kategori.
+4. `notebooks/04_multivariate.ipynb` untuk heatmap korelasi Pearson/Spearman, scatter plot, crosstab + Cramér's V, faceting cabang, cek variabel perancu, dan jawaban Pertanyaan 1, 2, dan 4.
+5. `notebooks/05_advanced.ipynb` untuk regresi eksploratif beserta analisis residual, deret waktu harian 89 hari + rata-rata bergerak 7 hari + uji permutasi 2.000 acakan (Pertanyaan 3), clustering K-Means, dan PCA.
+6. Jalankan pemeriksa kelengkapan M2 dari folder utama repositori:
    ```bash
    python cek_m2.py
    ```
+7. Untuk **Workflow KNIME (M4)**: buka `knime/M4_Workflow_Ajojing.knwf` di KNIME Analytics Platform (versi 5.12.0), lalu jalankan *Execute All* (seluruh jalur berkas sudah memakai path relatif `knime.workflow` terhadap folder repositori).
 
 ---
 
