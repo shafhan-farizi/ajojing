@@ -1,178 +1,176 @@
-# Kelompok Ajojing
+# Analisis Pola Penjualan dan Kualitas Data Transaksi Supermarket Sales
 
-Repositori ini merupakan bagian dari pengerjaan tugas mata kuliah **Exploratory Data Analysis (EDA)**. Proyek ini berfokus pada eksplorasi, pemeriksaan kualitas, pembersihan, dan analisis dataset penjualan supermarket menggunakan Python.
+> Project Exploratory Data Analysis (KMTI21133) | Prodi Teknik Informatika STT Terpadu Nurul Fikri  
+> Semester Ganjil 2026/2027 | Kelompok 2 (Ajojing)
 
-## 1. Anggota Tim
+## 1. Tim dan Pembagian Peran
 
-1. **Shafhan Farizi** (0110223019)
-2. **Abdul Aziz Alfarizi** (0110225057)
-3. **Ziqri Akbar Ashari** (0110225120)
-4. **Muhammad Rijal Jiddan** (0110221246)
+| Nama | NIM | Akun GitHub |
+|------|-----|-------------|
+| **Shafhan Farizi** | 0110223019 | `shafhan-farizi` |
+| **Abdul Aziz Alfarizi** | 0110225057 | `abdulazizalfarizi56-tech` |
+| **Ziqri Akbar Ashari** | 0110225120 | `ziqrii09` |
+| **Muhammad Rijal Jiddan** | 0110221246 | `RijalJiddan` |
 
-## 2. Tujuan Proyek
+### Pembagian Peran per Milestone
 
-Proyek ini bertujuan untuk melakukan eksplorasi dan analisis terhadap data transaksi penjualan supermarket. Proses pengerjaan meliputi pemeriksaan kualitas data, identifikasi nilai kosong dan data yang tidak konsisten, pembersihan data, analisis statistik deskriptif, serta eksplorasi hubungan antarvariabel.
+Sesuai ketentuan pada Panduan Project Kelompok EDA, peran setiap anggota digilir di tiap milestone agar semua anggota memahami alur pekerjaan dari awal sampai akhir (sekaligus persiapan *oral defense* di Pertemuan 16):
 
-Selain itu, proyek ini menerapkan prinsip pengelolaan data yang bertanggung jawab melalui dokumentasi kamus data, identifikasi atribut yang berpotensi mengandung informasi pribadi, serta penerapan teknik penyamaran pada kolom tertentu.
+| Milestone | Koordinator | Data Engineer | Analis | Penulis / Visual |
+|-----------|-------------|---------------|--------|------------------|
+| **M1** (Pertemuan 3) | Shafhan Farizi | Abdul Aziz Alfarizi | Ziqri Akbar Ashari | Muhammad Rijal Jiddan |
+| **M2** (Pertemuan 5) | Abdul Aziz Alfarizi | Ziqri Akbar Ashari | Muhammad Rijal Jiddan | Shafhan Farizi |
+| **M3** (Pertemuan 8 / UTS) | Ziqri Akbar Ashari | Muhammad Rijal Jiddan | Shafhan Farizi | Abdul Aziz Alfarizi |
+| **M4** (Pertemuan 11) | Muhammad Rijal Jiddan | Shafhan Farizi | Abdul Aziz Alfarizi | Ziqri Akbar Ashari |
+| **M5** (Pertemuan 16 / UAS) | Shafhan Farizi | Abdul Aziz Alfarizi | Ziqri Akbar Ashari | Muhammad Rijal Jiddan |
 
-Hasil analisis diharapkan dapat memberikan gambaran mengenai pola transaksi, karakteristik pelanggan, kategori produk, dan pendapatan penjualan.
+---
+
+## 2. Latar Belakang
+
+Data transaksi supermarket mencatat banyak informasi penting dalam kegiatan penjualan harian, mulai dari cabang, kategori produk, jumlah barang yang dibeli, harga satuan, metode pembayaran, waktu transaksi, hingga nilai kepuasan pelanggan (*rating*). Sebelum data tersebut dipakai untuk mengambil kesimpulan, kualitas datanya perlu diperiksa terlebih dahulu. Dalam praktiknya, data mentah sering mengandung masalah seperti baris ganda, penulisan kategori yang tidak seragam, format tanggal yang berbeda-beda, nilai yang tidak masuk akal (seperti jumlah barang nol atau negatif dan *rating* bernilai `-999`), serta sel kosong.
+
+Melalui proyek mata kuliah *Exploratory Data Analysis* (EDA) ini, Kelompok Ajojing mengerjakan proses eksplorasi data secara bertahap mulai dari penentuan pertanyaan dan penanganan privasi data (M1), pemeriksaan kualitas serta pembersihan data (M2), analisis univariat dan multivariat (M3), perbandingan pengolahan data memakai Python dan KNIME (M4), hingga analisis lanjutan dan laporan akhir (M5).
+
+Hasil dari proyek ini ditujukan bagi pengelola cabang supermarket agar dapat melihat lini produk mana yang paling banyak menyumbang pendapatan kotor, bagaimana perbandingan volume belanja menurut tipe pelanggan dan gender, bagaimana naik turunnya penjualan harian selama Januari sampai Maret 2019, serta metode pembayaran apa yang paling sering dipakai pelanggan.
+
+---
 
 ## 3. Pertanyaan Analisis
 
-### Pertanyaan Payung
+Semua pertanyaan di bawah ini sudah dicek menggunakan Tiga Uji (Uji Kolom, Uji Bentuk Jawaban, dan Uji Tindak Lanjut):
 
-Bagaimana pola penjualan dan sebaran pendapatan pada dataset Supermarket Sales selama periode Januari–Maret 2019?
+### Pertanyaan Payung
+> Bagaimana pola penjualan, sebaran pendapatan kotor, dan kondisi kualitas pencatatan transaksi pada dataset Supermarket Sales di cabang Alex, Cairo, dan Giza selama 1 Januari sampai 30 Maret 2019, serta apa manfaat temuannya bagi pengelolaan operasional cabang?
 
 ### Pertanyaan Turunan
 
-1. Kategori produk (*Product Line*) apa yang menghasilkan total pendapatan kotor (*Gross Income*) terbesar di Cabang A selama kuartal pertama tahun 2019?
+1. **Lini produk (*Product line*) apa yang menghasilkan total pendapatan kotor (*gross income*) terbesar di cabang Alex, Cairo, dan Giza selama kuartal I 2019?**
+   - **Kolom:** `Product line`, `gross income`, `Branch`, `Date`
+   - **Bentuk jawaban:** Peringkat dan perbandingan total serta rata-rata `gross income` per kategori produk di tiap cabang.
+   - **Tindak lanjut:** Membantu penentuan prioritas penataan rak dan persediaan barang di masing-masing cabang.
 
-   **Kolom:** `Product line`, `gross income`, `Branch`, `Date`.
+2. **Bagaimana perbandingan total dan sebaran jumlah barang yang dibeli (*Quantity*) antara pelanggan `Member` dan `Normal`, serta antara pelanggan `Female` dan `Male`?**
+   - **Kolom:** `Quantity`, `Customer type`, `Gender`
+   - **Bentuk jawaban:** Perbandingan total, rata-rata, median, dan sebaran `Quantity` pada tiap kelompok.
+   - **Tindak lanjut:** Menjadi bahan pertimbangan dalam menyusun promo untuk pelanggan anggota maupun reguler.
 
-2. Bagaimana perbandingan total volume penjualan barang (*Quantity*) berdasarkan tipe pelanggan (*Customer Type*) dan gender?
+3. **Bagaimana pergerakan total penjualan harian (*Sales*) di cabang Alex, Cairo, dan Giza sepanjang 1 Januari sampai 30 Maret 2019, dan apakah terlihat pola mingguan yang berulang?**
+   - **Kolom:** `Date`, `Sales`, `Branch`
+   - **Bentuk jawaban:** Grafik penjualan harian selama 89 hari, rata-rata bergerak 7 hari, perbandingan antar hari, serta uji pembanding acak.
+   - **Tindak lanjut:** Membantu pengaturan jadwal kasir dan pengisian ulang stok menjelang hari dengan transaksi tinggi.
 
-   **Kolom:** `Quantity`, `Customer type`, `Gender`.
+4. **Bagaimana proporsi penggunaan metode pembayaran (`Cash`, `Credit card`, `Ewallet`), dan apakah nilai penjualan (`Sales`) berbeda antar metode pembayaran?**
+   - **Kolom:** `Payment`, `Sales`
+   - **Bentuk jawaban:** Persentase pemakaian tiap metode pembayaran dan perbandingan sebaran `Sales`.
+   - **Tindak lanjut:** Menjadi dasar evaluasi kerja sama pembayaran digital dan kesiapan uang tunai di kasir.
 
-3. Bagaimana tren total penjualan (*Sales*) harian di Cabang A sepanjang periode Januari–Maret 2019?
+---
 
-   **Kolom:** `Date`, `Sales`, `Branch`.
+## 4. Data dan Provenans
 
-4. Metode pembayaran (*Payment*) apa yang paling sering digunakan pelanggan untuk melakukan transaksi?
-
-   **Kolom:** `Payment`.
-
-## 4. Sumber dan Provenans Data
-
-Dataset yang digunakan dalam proyek ini merupakan data sekunder yang diperoleh dari platform Kaggle.
-
-| Informasi | Keterangan |
+| Butir | Keterangan |
 |---|---|
-| Nama dataset | Supermarket Sales |
-| Sumber | Kaggle |
-| Kontributor | Fares Ashraf |
-| Tautan dataset | https://www.kaggle.com/datasets/faresashraf1001/supermarket-sales |
-| Tanggal pengambilan | Kamis, 1 Oktober 2026 |
-| Lisensi | Apache 2.0 (sesuai pencatatan sumber pada pengerjaan tugas) |
-| Format data | CSV |
-| Jumlah data | 1.000 baris dan 17 kolom |
+| **Nama dataset** | Supermarket Sales (versi kotor simulasi: `SuperMarket_Analysis_simulated_dirty.csv`) |
+| **Sumber** | Kaggle, kontributor Fares Ashraf ([kaggle.com/datasets/faresashraf1001/supermarket-sales](https://www.kaggle.com/datasets/faresashraf1001/supermarket-sales)) |
+| **Lisensi** | Apache 2.0 (bukti terdokumentasi di `reports/M1_Bukti_Lisensi_Ajojing_0110223019.pdf`) |
+| **Periode data** | 1 Januari 2019 sampai 30 Maret 2019 (89 hari penuh, kuartal I 2019) |
+| **Ukuran data mentah** | 1.008 baris x 17 kolom (`data/raw/SuperMarket_Analysis_simulated_dirty.csv`) |
+| **Ukuran data bersih M2** | 1.000 baris x 21 kolom (`data/processed/supermarket_clean_m2.csv`) |
+| **Tanggal pengambilan** | Kamis, 1 Oktober 2026 (pengotoran data dilakukan 25 November 2026 mengikuti arahan Panduan Proyek hal. 4 karena data awal sudah bersih sehingga perlu dikotorkan agar ada proses pembersihan yang nyata) |
+| **Kalimat sitasi** | *Data sekunder mengenai transaksi penjualan ritel yang dianalisis dalam laporan ini bersumber dari dataset publik "Supermarket Sales" yang diunggah oleh Fares Ashraf di platform Kaggle dengan lisensi Apache 2.0, lalu diberi pengotoran data secara terkontrol untuk keperluan praktikum pembersihan data mata kuliah EDA.* |
 
-**Kalimat sitasi untuk laporan:**
+Kamus data lengkap dapat dilihat di [`data_dictionary.md`](data_dictionary.md).
 
-Data sekunder mengenai transaksi penjualan ritel yang dianalisis dalam laporan ini bersumber dari dataset publik 'Supermarket Sales' yang diunggah oleh kontributor Fares Ashraf di platform Kaggle dan didistribusikan di bawah lisensi Apache 2.0.
+### Penanganan Data Pribadi
 
-## 5. Struktur Direktori Proyek
+| Kolom | Kategori Data Pribadi | Tindakan | Alasan |
+|---|---|---|---|
+| `Invoice ID` | Pengenal langsung (nomor transaksi) | **Hash (SHA-256, 12 karakter + salt)** | Supaya nomor faktur asli tidak muncul langsung pada berkas olahan, namun tiap baris tetap bisa dibedakan. |
+| `Branch`, `City`, `Customer type`, `Gender` | Quasi-identifier | **Pertahankan (uji $k$-anonymity)** | Diperlukan langsung untuk menjawab pertanyaan analisis; hasil pengecekan $k$-anonymity menunjukkan $k = 62$ (memenuhi syarat $k \ge 5$ dan 0 grup berisi 1 orang). |
+| `Date`, `Time` | Quasi-identifier waktu | **Pertahankan** | Diperlukan untuk analisis penjualan harian; tidak ada informasi identitas individu di dalam dataset ini. |
+| 10 kolom transaksi lainnya | Bukan data pribadi | **Pertahankan** | Berisi data produk, harga, kuantitas, penjualan, metode bayar, dan rating. |
 
-Berikut merupakan struktur direktori repositori Kelompok Ajojing:
+---
+
+## 5. Struktur Repositori
 
 ```text
 ajojing/
-│
-├── README.md
-├── requirements.txt
-├── data_dictionary.md
-├── AI_usage_log.md
-│
+├── README.md                                       # Dokumentasi utama proyek dan pembagian peran
+├── requirements.txt                                # Daftar pustaka Python dan versinya
+├── data_dictionary.md                              # Kamus data (tipe, skala, satuan, sumber, privasi)
+├── cleaning_log.md                                 # Catatan langkah dan alasan pembersihan M2
+├── AI_usage_log.md                                 # Catatan penggunaan AI generatif
+├── cek_m2.py                                       # Skrip pemeriksa kelengkapan dasar M2
+├── .gitignore                                      # Pengaturan file yang diabaikan Git
 ├── data/
 │   ├── raw/
-│   │   └── SuperMarket Analysis.csv
-│   │
+│   │   ├── SuperMarket_Analysis_simulated_dirty.csv  # Dataset mentah utama (tidak pernah diubah)
+│   │   └── SuperMarket Analysis.csv                  # Arsip data asli sebelum dikotorkan
 │   └── processed/
-│       └── SuperMarket Analysis_cleaned.csv
-│
+│       └── supermarket_clean_m2.csv                  # Hasil pembersihan M2 (1.000 baris)
 ├── notebooks/
-│   ├── 01_quality.ipynb
-│   ├── 02_cleaning.ipynb
-│   ├── 03_univariate.ipynb
-│   ├── 04_multivariate.ipynb
-│   └── 05_advanced.ipynb
-│
-├── knime/
-│   └── workflow.knwf
-│
+│   ├── 01_quality.ipynb                            # Pemeriksaan kualitas data (M2 / P04)
+│   ├── 02_cleaning.ipynb                           # Pembersihan data dan validasi (M2 / P05)
+│   ├── 03_univariate.ipynb                         # Analisis univariat (M3)
+│   ├── 04_multivariate.ipynb                       # Analisis bivariat dan multivariat (M3)
+│   ├── 05_advanced.ipynb                           # Analisis lanjutan dan deret waktu (M5)
+│   └── P02..P05_*.ipynb                            # Arsip praktikum dan workbook P02 sampai P05
+├── knime/                                          # Workflow KNIME tim .knwf (M4)
 └── reports/
+    ├── M1_Ajojing_0110223019.pdf                   # Proposal proyek M1
+    ├── M1_Bukti_Lisensi_Ajojing_0110223019.pdf     # Bukti sumber dan lisensi dataset
+    ├── data_quality_report.docx                    # Laporan M2 (Word, dicek cek_m2.py)
+    ├── data_quality_report.pdf                     # Laporan M2 (PDF)
+    ├── profil_kualitas_data.csv                    # Ringkasan temuan dari 01_quality.ipynb
     └── figures/
+        └── M2_dampak_cleaning_rating_quantity.png  # Grafik perbandingan sebelum dan sesudah M2
 ```
 
-### Keterangan Direktori dan File
+---
 
-| File/Folder | Fungsi |
-|---|---|
-| `README.md` | Dokumentasi utama proyek. |
-| `requirements.txt` | Daftar pustaka Python yang diperlukan. |
-| `data_dictionary.md` | Kamus data yang menjelaskan atribut, tipe data, kategori data pribadi, dan tindakan penanganan. |
-| `AI_usage_log.md` | Catatan penggunaan AI generatif selama pengerjaan proyek. |
-| `data/raw/` | Menyimpan dataset asli yang tidak boleh diubah. |
-| `data/processed/` | Menyimpan dataset yang telah melalui proses pembersihan dan penanganan data. |
-| `notebooks/` | Menyimpan notebook untuk setiap tahapan analisis. |
-| `knime/` | Menyimpan workflow analisis menggunakan KNIME. |
-| `reports/figures/` | Menyimpan grafik dan visualisasi yang digunakan dalam laporan. |
-
-## 6. Cara Menjalankan Proyek (Setup Lokal)
-
-Ikuti langkah-langkah berikut untuk menjalankan notebook analisis di komputer lokal menggunakan Python dan VS Code.
-
-### 6.1. Kloning Repositori
-
-Buka terminal dan jalankan perintah berikut:
+## 6. Cara Menjalankan di Lokal
 
 ```bash
 git clone https://github.com/shafhan-farizi/ajojing.git
 cd ajojing
-```
 
-### 6.2. Instalasi Pustaka
+python -m venv .venv
+# Windows (PowerShell):
+.\.venv\Scripts\Activate.ps1
+# Linux / macOS:
+# source .venv/bin/activate
 
-Pastikan Python sudah terinstal. Selanjutnya, instal seluruh pustaka yang diperlukan melalui `requirements.txt`.
-
-```bash
 pip install -r requirements.txt
 ```
 
-### 6.3. Menyiapkan Dataset
+Jika ingin menggunakan *salt* rahasia sendiri saat menjalankan `02_cleaning.ipynb`, atur variabel lingkungan terlebih dahulu sebelum membuka Jupyter:
 
-Pastikan dataset tersedia di direktori `data/raw/` dengan nama file:
-
-```text
-SuperMarket Analysis.csv
+```powershell
+$env:GARAM_TIM = "rahasia-tim-ajojing-2026"
 ```
 
-Dataset asli harus dipertahankan dan tidak boleh dimodifikasi secara langsung. Seluruh proses pembersihan dilakukan terhadap salinan data dan hasilnya disimpan di direktori `data/processed/`.
-
-### 6.4. Menjalankan Notebook
-
-1. Buka folder repositori `ajojing` menggunakan VS Code.
-2. Masuk ke direktori `notebooks/`.
-3. Buka notebook `.ipynb` yang ingin dijalankan.
-4. Pilih kernel Python yang sesuai.
-5. Jalankan setiap sel kode secara berurutan atau gunakan fitur **Run All**.
-
-Notebook dikerjakan secara bertahap sesuai urutan analisis, mulai dari pemeriksaan kualitas data hingga analisis lanjutan.
-
-## 7. Pembagian Peran dan Tanggung Jawab Tim
-
-Pembagian tugas dilakukan berdasarkan tahapan pengerjaan proyek Exploratory Data Analysis. Setiap anggota memiliki tanggung jawab masing-masing dan tetap berkoordinasi untuk memastikan seluruh proses analisis berjalan sesuai tujuan.
-
-| Anggota | Peran | Tanggung Jawab |
-|---|---|---|
-| **Shafhan Farizi** | Koordinator / Ketua Tim | Mengkoordinasikan pengerjaan proyek, menentukan arah analisis, merumuskan pertanyaan analisis, mengawasi integrasi hasil pekerjaan, serta melakukan pemeriksaan akhir terhadap dokumentasi dan hasil proyek. |
-| **Abdul Aziz Alfarizi** | Data Quality & Cleaning | Bertanggung jawab terhadap pemeriksaan kualitas dataset, identifikasi nilai kosong, duplikasi, inkonsistensi data, serta proses pembersihan dan validasi dataset. |
-| **Ziqri Akbar Ashari** | Data Analysis & Visualization | Bertanggung jawab terhadap analisis statistik deskriptif, analisis univariat dan multivariat, eksplorasi hubungan antarvariabel, serta pembuatan visualisasi data. |
-| **Muhammad Rijal Jiddan** | Data Privacy & Advanced Analysis | Bertanggung jawab terhadap penyusunan kamus data, identifikasi atribut yang berpotensi mengandung data pribadi, penerapan penanganan data, serta eksplorasi analisis lanjutan menggunakan Python dan KNIME. |
-
-### Koordinasi Tim
-
-Seluruh anggota bertanggung jawab untuk berkoordinasi, melakukan evaluasi terhadap hasil pekerjaan, dan membantu penyelesaian proyek sesuai kebutuhan. Koordinator bertugas memastikan setiap tahapan pengerjaan terintegrasi dengan baik sehingga menghasilkan dokumentasi dan analisis yang konsisten.
-
-## 8. Dokumentasi dan Penggunaan AI
-
-Dalam proses pengerjaan proyek, AI generatif digunakan sebagai alat bantu untuk memahami instruksi, mempelajari konsep analisis data, membantu penyusunan dan pemeriksaan kode Python, serta mendukung penyusunan dokumentasi.
-
-Penggunaan AI dicatat secara transparan dalam file `AI_usage_log.md`. Hasil yang diberikan AI tetap perlu ditinjau dan disesuaikan dengan kebutuhan serta hasil aktual pengerjaan proyek.
-
-Dokumentasi struktur atribut dan penanganan data dapat dilihat pada `data_dictionary.md`.
+Jalankan notebook secara berurutan dengan **Kernel -> Restart & Run All**:
+1. `notebooks/01_quality.ipynb` untuk mengecek kualitas data mentah dan membuat `reports/profil_kualitas_data.csv`.
+2. `notebooks/02_cleaning.ipynb` untuk membersihkan data dan menghasilkan `data/processed/supermarket_clean_m2.csv` beserta grafik dampak pembersihan.
+3. Jalankan pemeriksa kelengkapan M2 dari folder utama repositori:
+   ```bash
+   python cek_m2.py
+   ```
 
 ---
 
-**Kelompok Ajojing**
+## 7. Keterbatasan Saat Ini
 
-Mata Kuliah: Exploratory Data Analysis
+- Dataset sumber awal di Kaggle sudah bersih, sehingga tim memakai versi kotor simulasi (`SuperMarket_Analysis_simulated_dirty.csv`) agar proses diagnosis dan pembersihan benar-benar berjalan sesuai ketentuan tugas. Artinya, anomali yang ditemukan adalah hasil simulasi dan bukan kesalahan sistem kasir asli.
+- Terdapat 8 baris dengan `Quantity` kosong atau bernilai `<= 0` yang tetap dibiarkan `NaN` dan diberi penanda `quantity_bermasalah` tanpa mengubah kolom `Sales` atau `cogs`. Pada tahap analisis berikutnya, perhitungan akan dicek ulang dengan dan tanpa 8 baris tersebut.
+- Sebanyak 7 nilai `Rating`, 2 `Payment`, 1 `Customer type`, dan 1 `Time` tetap dibiarkan kosong (`NaN`) karena tidak ada catatan asli untuk memastikan nilainya.
+
+---
+
+## 8. Catatan Lainnya
+
+- Kamus data lengkap: [`data_dictionary.md`](data_dictionary.md)
+- Catatan pembersihan data: [`cleaning_log.md`](cleaning_log.md)
+- Catatan penggunaan AI: [`AI_usage_log.md`](AI_usage_log.md)

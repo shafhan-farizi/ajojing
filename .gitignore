@@ -1,1 +1,23 @@
-data/raw/
+# Lingkungan Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Berkas sistem
+.DS_Store
+Thumbs.db
+~$*.docx
+
+# KNIME
+knime/*/tmp/
+*.knwf.lock
+
+# Berkas data berukuran besar (> 100 MB) jangan diunggah ke Git.
+# Dataset proyek ini berukuran ~140 KB (< 100 MB), sehingga JANGAN abaikan:
+#   data/raw/       (data asli, bukti keterlacakan & syarat Uji Reproduktibilitas P15)
+#   data/processed/ (hasil pembersihan)

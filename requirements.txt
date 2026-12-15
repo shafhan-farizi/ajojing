@@ -1,0 +1,18 @@
+# Project EDA KMTI21133 — Kelompok 2 (Ajojing)
+# Pasang dengan: pip install -r requirements.txt
+# Versi dikunci agar lolos Uji Reproduktibilitas Silang (Pertemuan 15)
+
+pandas==3.1.2
+numpy==2.5.5
+matplotlib==3.11.2
+seaborn==0.13.2
+scipy==1.18.1
+jupyterlab==4.6.7
+notebook==7.6.6
+ipykernel==7.4.0
+nbconvert==7.18.0
+python-docx==1.2.0
+
+# Tambahan untuk tahap M5 (clustering & PCA / auto-EDA):
+# scikit-learn>=1.5.2
+# ydata-profiling>=4.12.0
