@@ -1,0 +1,9 @@
+besaran,nilai_python,sumber
+Mean Sales,323.35048199999994,notebooks/03_univariate.ipynb & P11_Notebook_Pembanding_Supermarket.ipynb
+Sample Std Dev Sales (n-1),245.57294241857508,notebooks/03_univariate.ipynb & P11_Notebook_Pembanding_Supermarket.ipynb
+Median Sales,254.3205,notebooks/03_univariate.ipynb & P11_Notebook_Pembanding_Supermarket.ipynb
+Missing Rating count,7.0,notebooks/02_cleaning.ipynb & P11_Notebook_Pembanding_Supermarket.ipynb
+Pearson Quantity x Sales,0.7043662724936247,notebooks/04_multivariate.ipynb & P11_Notebook_Pembanding_Supermarket.ipynb
+Spearman Quantity x Sales,0.7331747624313103,notebooks/04_multivariate.ipynb & P11_Notebook_Pembanding_Supermarket.ipynb
+Pearson Quantity x Unit price,0.009772384976754613,notebooks/04_multivariate.ipynb & P11_Notebook_Pembanding_Supermarket.ipynb
+Mean Sales - Home And Lifestyle,336.57914062500004,notebooks/04_multivariate.ipynb & P11_Notebook_Pembanding_Supermarket.ipynb
