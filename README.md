@@ -82,6 +82,33 @@ Semua pertanyaan di bawah ini sudah dicek menggunakan Tiga Uji (Uji Kolom, Uji B
 
 Kamus data lengkap dapat dilihat di [`data_dictionary.md`](data_dictionary.md).
 
+Penerapan pemeriksaan awal pada dataset calon proyek tim (`data/raw/SuperMarket_Analysis_simulated_dirty.csv`):
+
+1. **Berapa baris dan kolom? Apa satuan tiap barisnya (satu baris = satu apa)?**  
+   **1.008 baris × 17 kolom** (terdiri dari **1.000 transaksi unik** dan **8 baris duplikat persis**). **Satu baris = satu faktur/transaksi penjualan di kasir** (`Invoice ID`) pada salah satu dari tiga cabang (`Alex`/Yangon, `Cairo`/Mandalay, atau `Giza`/Naypyitaw) selama periode **1 Januari – 30 Maret 2019** (89 hari penuh).
+
+2. **Kolom mana yang numerik, kategorikal, dan tanggal?**  
+   - **Numerik (8 kolom):** `Unit price`, `Quantity`, `Tax 5%`, `Sales`, `cogs`, `gross margin percentage`, `gross income`, dan `Rating`.
+   - **Kategorikal (6 kolom) & pengenal transaksi (1 kolom):** `Branch`, `City`, `Customer type`, `Gender`, `Product line`, `Payment`, serta `Invoice ID` (pengenal nominal unik, bukan untuk dihitung).
+   - **Tanggal & waktu (2 kolom):** `Date` dan `Time`.  
+   *(Pada pembacaan awal pandas, `Unit price`, `Date`, dan `Time` masih terbaca sebagai teks/`object`/`str` karena simbol `$` dan campuran format.)*
+
+3. **Kolom mana yang bermasalah (kosong, tipe salah, nilai tidak konsisten)?**  
+   Total **81 titik masalah** pada berkas mentah:
+   - **Kosong (10 sel di 6 kolom):** `City` (2 sel, keduanya cabang `Cairo`), `Payment` (2), `Quantity` (2), `Rating` (2), `Customer type` (1), dan `Time` (1).
+   - **Tipe/format salah:** `Unit price` (8 sel diawali simbol `$`, terbaca teks), `Date` (campuran 988 baris `M/D/YYYY` dan 20 baris `DD-MM-YYYY`, terbaca teks), serta `Time` (1.007 teks).
+   - **Nilai tidak konsisten (24 sel):** `Product line` terpecah menjadi 16 label dari seharusnya 6 (4 spasi tepi + 9 beda kapitalisasi = 13 sel) dan `Payment` terpecah menjadi 10 label dari seharusnya 3 (5 spasi tepi + 6 beda kapitalisasi = 11 sel).
+   - **Nilai mustahil / *placeholder*:** `Rating` memuat 5 nilai sandi `-999` (di luar skala 0–10) dan `Quantity` memuat 6 nilai `<= 0` (`0, 0, 0, -1, -2, -3`) yang membuat `cogs = Unit price × Quantity` tidak cocok.
+   - **Baris duplikat:** 8 baris duplikat persis pada seluruh 17 kolom (termasuk `Invoice ID`).
+   - **Catatan redundansi:** `gross margin percentage` bernilai konstan (~4,7619%) dan `gross income` sama persis dengan `Tax 5%`.
+
+4. **Apakah data ini cukup untuk menjawab pertanyaan analisis tim? Jika belum, apa yang kurang?**  
+   **Cukup** untuk menjawab keempat pertanyaan analisis utama tim (P1–P4): `Product line`, `gross income`, dan `Branch` (P1); `Quantity`, `Customer type`, dan `Gender` (P2); `Date` dan `Sales` (P3); serta `Payment` dan `Sales` (P4). **Yang masih kurang / menjadi keterbatasan:**
+   - Rentang waktu hanya **89 hari (1 kuartal)**, belum cukup untuk melihat pola musiman tahunan atau hari raya.
+   - Belum ada harga pokok asli produk (margin tetap), jenis promo/diskon, lokasi rak, maupun profil demografi lebih rinci (usia/pendapatan).
+   - Satuan mata uang tidak tertulis eksplisit di halaman sumber Kaggle sehingga diasumsikan USD mengikuti simbol `$`.
+   - Tidak ada arsip nota asli untuk memastikan apakah 8 baris `Quantity` kosong/`<= 0` merupakan salah ketik kasir atau transaksi retur, dan data bersifat observasional (hanya asosiasi, bukan sebab-akibat).
+
 ### Penanganan Data Pribadi
 
 | Kolom | Kategori Data Pribadi | Tindakan | Alasan |
@@ -97,38 +124,39 @@ Kamus data lengkap dapat dilihat di [`data_dictionary.md`](data_dictionary.md).
 
 ```text
 ajojing/
-├── README.md                                       # Dokumentasi utama proyek dan pembagian peran
-├── requirements.txt                                # Daftar pustaka Python dan versinya
-├── data_dictionary.md                              # Kamus data (tipe, skala, satuan, sumber, privasi)
-├── cleaning_log.md                                 # Catatan langkah dan alasan pembersihan M2
-├── AI_usage_log.md                                 # Catatan penggunaan AI generatif
-├── cek_m2.py                                       # Skrip pemeriksa kelengkapan dasar M2
-├── .gitignore                                      # Pengaturan file yang diabaikan Git
+├── README.md                                         # Dokumentasi utama proyek dan pembagian peran
+├── requirements.txt                                  # Daftar pustaka Python dan versinya
+├── data_dictionary.md                                # Kamus data (tipe, skala, satuan, sumber, privasi)
+├── cleaning_log.md                                   # Catatan langkah dan alasan pembersihan M2
+├── AI_usage_log.md                                   # Catatan penggunaan AI generatif
+├── cek_m2.py                                         # Skrip pemeriksa kelengkapan dasar M2
+├── .gitignore                                        # Pengaturan file yang diabaikan Git
 ├── data/
 │   ├── raw/
 │   │   └── SuperMarket_Analysis_simulated_dirty.csv  # Dataset mentah utama (tidak pernah diubah)
 │   └── processed/
-│       └── supermarket_clean_m2.csv                  # Hasil pembersihan M2 (1.000 baris)
+│       ├── supermarket_clean_m2.csv                  # Hasil pembersihan Python M2 (1.000 baris x 21 kolom)
+│       └── supermarket_clean_knime_m4.csv            # Hasil pembersihan KNIME P10/M4 (input notebook P11)
 ├── notebooks/
-│   ├── 01_quality.ipynb                            # Pemeriksaan kualitas data (M2 / P04)
-│   ├── 02_cleaning.ipynb                           # Pembersihan data dan validasi (M2 / P05)
-│   ├── 03_univariate.ipynb                         # Analisis univariat (M3)
-│   ├── 04_multivariate.ipynb                       # Analisis bivariat dan multivariat (M3)
-│   ├── 05_advanced.ipynb                           # Regresi, deret waktu 89 hari, clustering & PCA (M5)
-│   └── P02..P05_*.ipynb                            # Arsip praktikum dan workbook P02 sampai P05
+│   ├── 01_quality.ipynb                              # Pemeriksaan kualitas data (M2 / P04)
+│   ├── 02_cleaning.ipynb                             # Pembersihan data dan validasi (M2 / P05)
+│   ├── 03_univariate.ipynb                           # Analisis univariat (M3)
+│   ├── 04_multivariate.ipynb                         # Analisis bivariat dan multivariat (M3)
+│   ├── 05_advanced.ipynb                             # Regresi, deret waktu 89 hari, clustering & PCA (M5)
+│   └── P11_Notebook_Pembanding_Supermarket.ipynb     # Notebook pembanding Python vs KNIME (M4 / P11)
 ├── knime/
-│   └── M4_Workflow_Ajojing.knwf                    # Workflow KNIME tim (M4, path relatif)
+│   └── M4_Workflow_Ajojing.knwf                      # Workflow KNIME tim (M4, path relatif knime.workflow.data)
 └── reports/
-    ├── M1_Ajojing_0110223019.pdf                   # Proposal proyek M1
-    ├── M1_Bukti_Lisensi_Ajojing_0110223019.pdf     # Bukti sumber dan lisensi dataset
-    ├── data_quality_report.docx                    # Laporan M2 (Word, dicek cek_m2.py)
-    ├── data_quality_report.pdf                     # Laporan M2 (PDF)
-    ├── M4_Perbandingan_Python_KNIME_Ajojing.pdf    # Laporan perbandingan Python vs KNIME (M4)
-    ├── M4_python_reference_metrics.csv             # Metrik acuan Python untuk workflow KNIME
-    ├── M5_Laporan_Akhir_Ajojing.pdf                # Laporan Akhir EDA (M5, 12-20 halaman)
-    ├── M5_Slide_Presentasi_Ajojing.pdf             # Slide Presentasi Akhir (M5)
-    ├── profil_kualitas_data.csv                    # Ringkasan temuan dari 01_quality.ipynb
-    └── figures/                                    # Seluruh grafik PNG M2, M3, M4, dan M5
+    ├── M1_Ajojing_0110223019.pdf                     # Proposal proyek M1
+    ├── M1_Bukti_Lisensi_Ajojing_0110223019.pdf       # Bukti sumber dan lisensi dataset
+    ├── data_quality_report.docx                      # Laporan M2 (Word, dicek cek_m2.py)
+    ├── data_quality_report.pdf                       # Laporan M2 (PDF)
+    ├── M4_Perbandingan_Python_KNIME_Ajojing.pdf      # Laporan perbandingan Python vs KNIME (M4)
+    ├── M4_python_reference_metrics.csv               # Metrik acuan Python untuk workflow KNIME
+    ├── M5_Laporan_Akhir_Ajojing.pdf                  # Laporan Akhir EDA (M5, 12-20 halaman)
+    ├── M5_Slide_Presentasi_Ajojing.pdf               # Slide Presentasi Akhir (M5)
+    ├── profil_kualitas_data.csv                      # Ringkasan temuan dari 01_quality.ipynb
+    └── figures/                                      # Seluruh grafik PNG M2, M3, M4, dan M5
 ```
 
 ---
@@ -164,7 +192,7 @@ Jalankan kelima notebook secara berurutan dengan **Kernel -> Restart & Run All**
    ```bash
    python cek_m2.py
    ```
-7. Untuk **Workflow KNIME (M4)**: buka `knime/M4_Workflow_Ajojing.knwf` di KNIME Analytics Platform (versi 5.12.0), lalu jalankan *Execute All* (seluruh jalur berkas sudah memakai path relatif `knime.workflow` terhadap folder repositori).
+7. Untuk **Workflow KNIME (M4)**: impor dan buka `knime/M4_Workflow_Ajojing.knwf` di KNIME Analytics Platform (versi 5.12.0), lalu jalankan *Execute All* (seluruh jalur berkas memakai path relatif `knime.workflow.data`, sehingga CSV input/output dan folder grafik tersimpan di area `data/` internal workflow dan ikut terbawa di dalam berkas `.knwf`).
 
 ---
 

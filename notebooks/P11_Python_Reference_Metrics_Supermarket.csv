@@ -1,0 +1,9 @@
+besaran,nilai_python,sumber
+Mean Sales,323.35048199999994,P11_Notebook_Pembanding_Supermarket.ipynb — Cell 16
+Sample Std Dev Sales (n-1),245.57294241857508,P11_Notebook_Pembanding_Supermarket.ipynb — Cell 16
+Median Sales,254.3205,P11_Notebook_Pembanding_Supermarket.ipynb — Cell 16
+Missing Rating count,7.0,P11_Notebook_Pembanding_Supermarket.ipynb — Cell 16
+Pearson Quantity x Sales,0.7043662724936256,P11_Notebook_Pembanding_Supermarket.ipynb — Cell 16
+Spearman Quantity x Sales,0.7331747624313102,P11_Notebook_Pembanding_Supermarket.ipynb — Cell 16
+Pearson Quantity x Unit price,0.009772384976754644,P11_Notebook_Pembanding_Supermarket.ipynb — Cell 16
+Mean Sales - Home And Lifestyle,336.57914062500004,P11_Notebook_Pembanding_Supermarket.ipynb — Cell 16
