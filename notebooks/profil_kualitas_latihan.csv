@@ -1,0 +1,15 @@
+dimensi,kolom,masalah,jumlah,persen,keparahan,rencana
+Kelengkapan,berat_kg,Kosong untuk kategori non-fisik (MAR),351,22.75,Rendah,"Tandai tidak berlaku, bukan diisi"
+Konsistensi,id_anggota,ID anggota memiliki spasi di awal atau akhir,65,4.21,Rendah,Hapus spasi di awal dan akhir serta validasi identitas anggota
+Konsistensi,total_bayar,Nilai total_bayar tersimpan sebagai teks,1543,100.0,Sedang,Standarkan format dan konversi nilai yang valid menjadi numerik
+Konsistensi,tanggal_transaksi,Format tanggal tidak seragam dengan YYYY-MM-DD,1543,100.0,Sedang,Standarkan format tanggal ke YYYY-MM-DD setelah validasi
+Keunikan,seluruh kolom,Baris duplikat persis,24,1.56,Sedang,"Hapus, simpan satu"
+Kelengkapan,metode_bayar,"Placeholder teks: N/A, -, null, tidak diketahui",19,1.23,Sedang,Konfirmasi nilai metode pembayaran yang sebenarnya
+Kelengkapan,saldo_simpanan,"Kosong, diduga MNAR",159,10.3,Tinggi,Jangan diimputasi; tanyakan ke pengurus koperasi
+Keunikan,id_transaksi,ID transaksi kosong atau muncul berulang,92,5.96,Tinggi,Lengkapi ID kosong dan investigasi transaksi dengan ID berulang
+Validitas,total_bayar,Total bayar berbeda dari hasil perhitungan bisnis,84,5.44,Tinggi,"Periksa jumlah, harga, diskon, dan total transaksi"
+Kelengkapan,rating_layanan,Placeholder -999,49,3.18,Tinggi,Ubah menjadi NaN sebelum dihitung
+Validitas,jumlah,Nilai nol atau negatif,29,1.88,Tinggi,"Telusuri apakah retur; bila bukan, keluarkan dari analisis"
+Validitas,jumlah,Jumlah barang kurang dari atau sama dengan nol,29,1.88,Tinggi,Verifikasi kuantitas transaksi dan koreksi berdasarkan bukti
+Konsistensi,kategori,Satu kategori ditulis beberapa cara,13,0.84,Tinggi,Seragamkan; sinonim diputuskan manual
+Validitas,diskon_persen,Persentase diskon di luar rentang 0-100,9,0.58,Tinggi,Validasi nilai diskon dan perbaiki berdasarkan sumber transaksi
