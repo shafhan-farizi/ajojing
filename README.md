@@ -130,13 +130,20 @@ ajojing/
 ├── cleaning_log.md                                   # Catatan langkah dan alasan pembersihan M2
 ├── AI_usage_log.md                                   # Catatan penggunaan AI generatif
 ├── cek_m2.py                                         # Skrip pemeriksa kelengkapan dasar M2
+├── hasil_kunci.json                                  # Angka kunci proyek untuk verifikasi otomatis (cek_repro.py)
 ├── .gitignore                                        # Pengaturan file yang diabaikan Git
 ├── data/
 │   ├── raw/
-│   │   └── SuperMarket_Analysis_simulated_dirty.csv  # Dataset mentah utama (tidak pernah diubah)
-│   └── processed/
-│       ├── supermarket_clean_m2.csv                  # Hasil pembersihan Python M2 (1.000 baris x 21 kolom)
-│       └── supermarket_clean_knime_m4.csv            # Hasil pembersihan KNIME P10/M4 (input notebook P11)
+│   │   └── SuperMarket_Analysis_simulated_dirty.csv  # Dataset mentah tugas kelompok (tidak pernah diubah)
+│   ├── processed/
+│   │   ├── supermarket_clean_m2.csv                  # Hasil pembersihan Python M2 (1.000 baris x 21 kolom)
+│   │   └── supermarket_clean_knime_m4.csv            # Hasil pembersihan KNIME P10/M4 (input notebook P11)
+│   └── mandiri/                                      # Dataset tugas mandiri / kuis / workbook (P02-P05)
+│       ├── kunjungan_perpustakaan_2025.csv           # P02 Kuis 1
+│       ├── penjualan_umkm_2024.csv                   # P02 Praktikum
+│       ├── peserta_pelatihan_umkm_2025.csv           # P03 Praktikum
+│       ├── transaksi_koperasi_2025.csv               # P04 & P05 Workbook Mandiri
+│       └── P05_nilai_sebenarnya.csv                  # P05 Workbook Mandiri (acuan evaluasi cleaning)
 ├── notebooks/
 │   ├── 01_quality.ipynb                              # Pemeriksaan kualitas data (M2 / P04)
 │   ├── 02_cleaning.ipynb                             # Pembersihan data dan validasi (M2 / P05)
